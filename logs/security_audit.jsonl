@@ -1,0 +1,13 @@
+{"timestamp": "2026-06-27T05:43:55.762577+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:12:31.110427+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:23:00.054130+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:25:34.128883+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:28:55.165242+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:44:53.040934+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:48:49.882769+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:50:58.555265+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:52:41.950563+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T06:54:36.535359+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T07:00:24.500066+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T08:49:50.106649+00:00", "severity": "INFO", "scrub_count": 0, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
+{"timestamp": "2026-06-27T08:57:54.930016+00:00", "severity": "WARNING", "scrub_count": 1, "is_injection": false, "matched_keywords": [], "is_invalid_domain": false, "domain_reason": null}
