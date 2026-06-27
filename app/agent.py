@@ -22,6 +22,7 @@ from google.adk.tools import AgentTool
 from google.adk.tools.mcp_tool.mcp_toolset import McpToolset, StdioConnectionParams
 from google.adk.workflow import Workflow, node, START, DEFAULT_ROUTE
 from google.genai import types
+from google.genai.types import GenerateContentConfig
 from mcp import StdioServerParameters
 
 from .config import config
@@ -48,6 +49,7 @@ mcp_toolset = McpToolset(
 framework_selector_agent = Agent(
     name="framework_selector",
     model=config.model,
+    generate_content_config=GenerateContentConfig(max_output_tokens=8192),
     instruction=(
         "You are a mental model expert. Given a decision or problem, "
         "select the 1–2 most appropriate mental model frameworks.\n\n"
@@ -65,6 +67,7 @@ framework_selector_agent = Agent(
 analysis_agent = Agent(
     name="analysis_agent",
     model=config.model,
+    generate_content_config=GenerateContentConfig(max_output_tokens=8192),
     instruction=(
         "You are a deep analytical thinker. You receive a problem and "
         "a selected mental model framework. Apply the framework step-by-step.\n\n"
@@ -85,6 +88,7 @@ analysis_agent = Agent(
 synthesis_agent = Agent(
     name="synthesis_agent",
     model=config.model,
+    generate_content_config=GenerateContentConfig(max_output_tokens=8192),
     instruction=(
         "You are a decision coach who turns analysis into action.\n\n"
         "Given the original problem and the deep analysis:\n"
@@ -105,6 +109,7 @@ synthesis_agent = Agent(
 orchestrator_agent = Agent(
     name="orchestrator",
     model=config.model,
+    generate_content_config=GenerateContentConfig(max_output_tokens=8192),
     output_key="final_advice",
     instruction=(
         "You are the Mental Model Advisor orchestrator.\n\n"
@@ -117,8 +122,9 @@ orchestrator_agent = Agent(
         "   the selected framework(s) from step 1.\n\n"
         "3. FINALLY — call the `synthesis_agent` tool. Pass the problem,\n"
         "   the selected framework(s), AND the full analysis from step 2.\n\n"
-        "Return the synthesis agent's complete output as your final response.\n"
-        "Always call all three tools in sequence. Do not skip any step."
+        "CRITICAL RESPONSE RULE: Return the synthesis agent's output completely and verbatim "
+        "as your final response. Do NOT summarize it, do NOT shorten it, and do NOT add any conversational "
+        "introduction or conclusion of your own. Your output must be identical to the tool response from the synthesis agent."
     ),
     tools=[
         AgentTool(framework_selector_agent),
@@ -127,6 +133,8 @@ orchestrator_agent = Agent(
     ],
     description="Orchestrates the mental model advisory pipeline.",
 )
+
+
 
 # ═══════════════════════════════════════════════════════════════════════
 # SECURITY AUDIT & UTILITIES
